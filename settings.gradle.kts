@@ -26,3 +26,7 @@ include(":app")
 include(":ui")
 include(":domain")
 include(":provider")
+
+// Vendored GShockAPI library (git subtree at third_party/gshockapi).
+include(":gshockapi")
+project(":gshockapi").projectDir = file("third_party/gshockapi/api")
