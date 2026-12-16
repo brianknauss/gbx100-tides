@@ -36,6 +36,7 @@ dependencies {
     implementation(project(":ui"))
     implementation(project(":domain"))
     implementation(project(":provider"))
+    implementation(project(":ble"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

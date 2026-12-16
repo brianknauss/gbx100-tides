@@ -26,6 +26,7 @@ include(":app")
 include(":ui")
 include(":domain")
 include(":provider")
+include(":ble")
 
 // Vendored GShockAPI library (git subtree at third_party/gshockapi).
 include(":gshockapi")
