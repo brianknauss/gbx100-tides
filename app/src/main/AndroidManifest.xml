@@ -1,20 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- NOAA CO-OPS fetches (REQUIREMENTS §4.1). -->
-    <uses-permission android:name="android.permission.INTERNET" />
-
-    <!-- GBX-100 pairing and sync (Android 12+ nearby-devices model). -->
-    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
-    <uses-permission
-        android:name="android.permission.BLUETOOTH_SCAN"
-        android:usesPermissionFlags="neverForLocation"
-        tools:targetApi="s" />
-
-    <uses-feature
-        android:name="android.hardware.bluetooth_le"
-        android:required="true" />
+    <!-- M0 declares no permissions. INTERNET (NOAA CO-OPS, REQUIREMENTS §4.1) and
+         BLUETOOTH_CONNECT/BLUETOOTH_SCAN (GBX-100 sync) arrive with their features. -->
 
     <application
         android:allowBackup="false"

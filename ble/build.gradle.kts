@@ -18,5 +18,5 @@ android {
 
 dependencies {
     implementation(project(":domain"))
-    implementation(project(":gshockapi"))
+    // :gshockapi is wired in at M1; until then it would merge BLE permissions into the app.
 }

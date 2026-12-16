@@ -1,16 +1,8 @@
-import org.jetbrains.dokka.gradle.DokkaExtension
 import java.time.Duration
 
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
-    id("org.jetbrains.dokka") version "2.2.0"
-    id("org.jlleitschuh.gradle.ktlint") version "12.1.2"
-}
-
-ktlint {
-    android.set(true)
-    ignoreFailures.set(true)
 }
 
 kotlin {
@@ -66,44 +58,4 @@ dependencies {
 
     implementation(libs.timber)
     implementation(libs.gson)
-}
-
-extensions.configure<DokkaExtension> {
-    dokkaPublications.configureEach {
-        outputDirectory.set(file("$rootDir/docs"))
-    }
-
-    dokkaSourceSets.configureEach {
-        if (name != "release") {
-            suppress.set(true)
-        } else {
-            includes.from("module.md")
-
-            perPackageOption {
-                matchingRegex.set(".*ble")
-                suppress.set(true)
-            }
-            perPackageOption {
-                matchingRegex.set(".*casio")
-                suppress.set(true)
-            }
-            perPackageOption {
-                matchingRegex.set(".*utils")
-                suppress.set(true)
-            }
-        }
-    }
-}
-
-tasks.withType<org.jetbrains.dokka.gradle.tasks.DokkaGenerateTask>().configureEach {
-    val markdownDocs = fileTree(file("$rootDir/docs")) {
-        include("*.md", "*.svg")
-    }.files.map { it.name to it.readText() }
-
-    doLast {
-        markdownDocs.forEach { (name, content) ->
-            file("$rootDir/docs/$name").writeText(content)
-        }
-        file("$rootDir/docs/.nojekyll").writeText("")
-    }
 }
