@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(./gradlew --version)",
+      "Bash(./gradlew assembleDebug:*)",
+      "Bash(./gradlew test:*)"
+    ],
+    "ask": [
+      "Edit(ble/**)",
+      "Bash(git push:*)",
+      "Bash(curl:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(rm -rf:*)",
+      "Bash(git reset --hard:*)"
+    ]
+  }
+}
