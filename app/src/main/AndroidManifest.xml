@@ -4,6 +4,8 @@
     <!-- M0 declares no permissions. INTERNET (NOAA CO-OPS, REQUIREMENTS §4.1) and
          BLUETOOTH_CONNECT/BLUETOOTH_SCAN (GBX-100 sync) arrive with their features. -->
 
+    <!-- allowBackup=false disables cloud backup. Device-to-device transfer on
+         Android 12+ stays allowed by decision; no dataExtractionRules needed. -->
     <application
         android:allowBackup="false"
         android:label="@string/app_name"
