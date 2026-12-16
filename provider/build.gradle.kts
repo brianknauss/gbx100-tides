@@ -10,3 +10,7 @@ dependencies {
     api(project(":domain"))
     testImplementation(libs.junit)
 }
+
+tasks.test {
+    systemProperty("fixtures.dir", rootProject.file("fixtures").absolutePath)
+}
